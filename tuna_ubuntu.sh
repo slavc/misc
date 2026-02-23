@@ -96,7 +96,7 @@ sudo systemctl enable unbound.service
 sudo systemctl restart unbound.service
 
 sudo sed -i 's/^#DNS=.*/DNS=127.0.0.1 ::1/g' /etc/systemd/resolved.conf
-sudo sed -i 's/^#DNSSEC=.*/DNSSEC=yes/g' /etc/systemd/resolved.conf
+sudo sed -i 's/^#DNSSEC=.*/DNSSEC=no/g' /etc/systemd/resolved.conf
 
 sudo systemctl restart systemd-resolved
 
