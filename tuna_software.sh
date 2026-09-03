@@ -59,13 +59,27 @@ cat > ~/.tmux.conf << EOF
 set -g mouse on
 EOF
 
-cat > ~/.vimrc << EOF
+cat > ~/.vimrc <<"EOF"
 filetype plugin on
 set bg=dark
 set hlsearch
 set incsearch
 set ai
 set ic
+
+if filereadable("cscope.out")
+	cscope add cscope.out
+endif
+
+nnoremap <C-\>a :cscope find a <cword><CR>
+nnoremap <C-\>c :cscope find c <cword><CR>
+nnoremap <C-\>d :cscope find d <cword><CR>
+nnoremap <C-\>e :cscope find e <cword><CR>
+nnoremap <C-\>f :cscope find f <cword><CR>
+nnoremap <C-\>g :cscope find g <cword><CR>
+nnoremap <C-\>i :cscope find i <cword><CR>
+nnoremap <C-\>s :cscope find s <cword><CR>
+nnoremap <C-\>t :cscope find t <cword><CR>
 EOF
 
 mkdir -p ~/.vim/ftdetect
