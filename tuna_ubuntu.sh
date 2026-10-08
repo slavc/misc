@@ -58,6 +58,7 @@ sudo apt -y install \
 	vim-gtk3 \
 	virt-manager \
 	vlc \
+	whois \
 	wireshark \
 	wxmaxima \
 	xchm \
