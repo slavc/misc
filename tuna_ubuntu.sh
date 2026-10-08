@@ -52,6 +52,7 @@ sudo apt -y install \
 	transmission-gtk \
 	unbound \
 	universal-ctags \
+	util-linux-extra \
 	vdpauinfo \
 	vim \
 	vim-gtk3 \
