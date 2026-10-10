@@ -93,7 +93,20 @@ autocmd BufRead,BufNewFile *.slang setfiletype cpp
 autocmd BufRead,BufNewFile *.cu setfiletype cpp
 EOF
 
+cat > ~/.vim/ftdetect/html.vim << EOF
+autocmd BufRead,BufNewFile *.html setfiletype html
+autocmd BufRead,BufNewFile *.css setfiletype html
+EOF
+
 cat > ~/.vim/ftplugin/cpp.vim << EOF
+set autoindent
+set expandtab
+set shiftwidth=2
+set softtabstop=2
+set tabstop=2
+EOF
+
+cat > ~/.vim/ftplugin/html.vim << EOF
 set autoindent
 set expandtab
 set shiftwidth=2
