@@ -1,0 +1,91 @@
+#!/bin/bash
+#
+# Query an LLM AI via an OpenAI compatible API (e.g. running locally on llama.cpp) from your terminal.
+# Requires `jq` tool to be installed (`sudo apt install jq`).
+# 
+# Usage:
+# 1. Edit or override the config variables just below.
+# 2. Run `aski <query>`, e.g.:
+#
+#      aski "What are the bash command(s) to check for errors in system journal."
+#   
+#    or
+#
+#      env ASKI_SYSTEM_PROMPT="Reply only with bash commands." aski "How do I check how much of RAM is free?"
+#
+#    or
+#
+#      export ASKI_API_URL="http://192.0.2.10/v1/chat/completions"
+#      aski "bash command(s) to delete all files in current directory which are older than 1 week."
+#
+
+#
+# Configuration variables.
+#
+: ${ASKI_API_URL:=http://127.0.0.1:9931/v1/chat/completions}
+: ${ASKI_SYSTEM_PROMPT:=""}
+: ${ASKI_SHOW_REASONING:=1}
+: ${ASKI_TEMPERATURE:=0.2}
+: ${ASKI_LOG_DIR:=~/.cache/aski/log}
+: ${ASKI_CHAT_LOG:=~/.cache/aski/log/chat.log}
+
+set -e # Terminate the script with error if any command fails.
+# set -vx # Uncomment to debug the script.
+
+print_timestamp() {
+	printf '# '; date
+}
+
+write_log() {
+	if [ "$ASKI_LOG_DIR" != "" ] && [ "$ASKI_CHAT_LOG" != "" ]; then
+		print_timestamp >> "$ASKI_CHAT_LOG"
+		echo "$@" >> "$ASKI_CHAT_LOG"
+	fi
+}
+
+if ! which jq >/dev/null 2>&1; then
+	echo ${0##*/}: please install \`jq\` tool.
+	exit 1
+fi
+
+if [ "$ASKI_LOG_DIR" != "" ]; then
+	mkdir -p "$ASKI_LOG_DIR"
+fi
+
+write_log "$@"
+
+query=$(printf "%s" "$@" | sed -z 's/\n/\\n/g')
+request="{
+    \"model\": \"qwen\",
+    \"messages\": [
+      {\"role\": \"system\", \"content\": \"$ASKI_SYSTEM_PROMPT\"},
+      {\"role\": \"user\", \"content\": \"$query\"}
+    ],
+    \"temperature\": $ASKI_TEMPERATURE
+  }"
+
+response=$(curl -s $ASKI_API_URL \
+  -H "Content-Type: application/json" \
+  -d "$request")
+
+answer=$(echo "$response" | jq -r '.choices[0].message.content' | sed 's/\\n/\n/g' | sed 's/\*\*\([/()-`:0-9A-Za-z ]*\)\*\*/\x1b[1m\1\x1b[0m/g') # sed1: turn '\n' into actual newlines; sed2: convert **...** into bold text
+if [ $ASKI_SHOW_REASONING -ne 0 ]; then
+	reasoning=$(echo "$response" | jq -r '.choices[0].message.reasoning_content' | sed 's/\\n/\n/g')
+
+	if [ "$reasoning" = "null" ]; then
+		reasoning=""
+	fi
+	if [ "$reasoning" != "" ]; then
+		echo -e "\033[1mReasoning:\033[0m"
+		echo "$reasoning"
+		echo
+		
+		echo -e "\033[1mAnswer:\033[0m"
+	fi
+
+	tmp=$(printf "%s\n%s" "$reasoning" "$answer")
+	write_log "$tmp"
+else
+	write_log "$answer"
+fi
+echo "$answer"
