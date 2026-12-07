@@ -146,6 +146,8 @@ if ! [ -f ~/.ssh/id_rsa ]; then
 fi
 
 cat > ~/.my_bashrc << EOF
+unset HISTFILE
+
 export EDITOR=$(which vim)
 export LESS=RSi
 
@@ -155,6 +157,8 @@ complete -F _longopt gv
 complete -F _longopt op
 
 alias csc='cscope -Rq'
+alias gv='gvim --clientserver socket --remote-silent 2>/dev/null'
+alias op='xdg-open'
 
 source ~/src/vulkan_sdk/default/setup-env.sh >/dev/null 2>&1 || true
 EOF
