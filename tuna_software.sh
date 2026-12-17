@@ -159,6 +159,12 @@ complete -F _longopt op
 alias csc='cscope -Rq'
 alias gv='gvim --clientserver socket --remote-silent 2>/dev/null'
 alias op='xdg-open'
+alias myip='dig +short myip.opendns.com @resolver1.opendns.com -4
+	dig +short AAAA myip.opendns.com @resolver1.opendns.com'
+
+colordiff() {
+	diff --color=always -u "$@" | less -R
+}
 
 source ~/src/vulkan_sdk/default/setup-env.sh >/dev/null 2>&1 || true
 EOF
