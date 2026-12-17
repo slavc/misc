@@ -45,6 +45,7 @@ sudo apt -y install \
 	nvidia-vaapi-driver \
 	python3-matplotlib \
 	python3-numpy \
+	python3-pandas \
 	s-tui \
 	sshfs \
 	subversion \
