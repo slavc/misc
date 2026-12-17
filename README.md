@@ -103,3 +103,5 @@ Very flexible X11 background setter aimed at multi-monitor users.
 Generate an HTML file with a list and links to all videos of a YouTube channel.
 ### img_add_number.sh
 Add a sequence number in the bottom right corner to all images specified on the command line.
+### home.bin/cfctl.sh
+A tool to simplify day-to-day operations with AWS CloudFormation.
