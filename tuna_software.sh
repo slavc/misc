@@ -110,20 +110,32 @@ autocmd BufRead,BufNewFile *.html setfiletype html
 autocmd BufRead,BufNewFile *.css setfiletype html
 EOF
 
+cat > ~/.vim/ftdetect/go.vim << EOF
+autocmd BufRead,BufNewFile *.go setfiletype go
+EOF
+
 cat > ~/.vim/ftplugin/cpp.vim << EOF
-set autoindent
-set expandtab
-set shiftwidth=2
-set softtabstop=2
-set tabstop=2
+setlocal autoindent
+setlocal expandtab
+setlocal shiftwidth=2
+setlocal softtabstop=2
+setlocal tabstop=2
 EOF
 
 cat > ~/.vim/ftplugin/html.vim << EOF
-set autoindent
-set expandtab
-set shiftwidth=2
-set softtabstop=2
-set tabstop=2
+setlocal autoindent
+setlocal expandtab
+setlocal shiftwidth=2
+setlocal softtabstop=2
+setlocal tabstop=2
+EOF
+
+cat > ~/.vim/ftplugin/go.vim << EOF
+setlocal autoindent
+setlocal tabstop=8
+setlocal shiftwidth=8
+setlocal softtabstop=8
+setlocal noexpandtab
 EOF
 
 sudo cp ~/.vimrc /root/
