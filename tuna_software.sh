@@ -91,8 +91,10 @@ nnoremap <C-l> <C-w>l
 nnoremap <leader>n :NERDTreeFocus<CR>
 EOF
 
-git clone https://github.com/preservim/nerdtree.git ~/.vim/pack/vendor/start/nerdtree
-vim -u NONE -c "helptags ~/.vim/pack/vendor/start/nerdtree/doc" -c q
+if ! [ -d ~/.vim/pack/vendor/start/nerdtree ]; then
+	git clone https://github.com/preservim/nerdtree.git ~/.vim/pack/vendor/start/nerdtree
+	vim -u NONE -c "helptags ~/.vim/pack/vendor/start/nerdtree/doc" -c q
+fi
 
 mkdir -p ~/.vim/ftdetect
 mkdir -p ~/.vim/ftplugin
@@ -141,9 +143,7 @@ EOF
 sudo cp ~/.vimrc /root/
 sudo chown root:root /root/.vimrc
 
-terminus_font=$(fc-list Terminus | grep -i regular | head -1 | cut -f 2 -d ':' | sed 's/^ //g')
-terminus_font="${terminus_font} 12"
-terminus_font="${terminus_font// /\\ }"
+terminus_font=$(fc-list | grep Terminus | cut -f 2 -d : | sed 's/^[ ]*//g;s/[ ]*$//g' | sed 's/[ ]/\\ /g')
 
 cat > ~/.gvimrc << EOF
 set ic
@@ -152,7 +152,7 @@ set nowrap
 
 colorscheme industry
 
-set guifont=${terminus_font}
+set guifont=${terminus_font}\ 9
 set guioptions=aegit
 
 set cursorline
