@@ -80,7 +80,19 @@ nnoremap <C-\>g :cscope find g <cword><CR>
 nnoremap <C-\>i :cscope find i <cword><CR>
 nnoremap <C-\>s :cscope find s <cword><CR>
 nnoremap <C-\>t :cscope find t <cword><CR>
+
+" Switch splits directly with Ctrl + h/j/k/l
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Jump directly to NERDTree from anywhere (opens it if closed)
+nnoremap <leader>n :NERDTreeFocus<CR>
 EOF
+
+git clone https://github.com/preservim/nerdtree.git ~/.vim/pack/vendor/start/nerdtree
+vim -u NONE -c "helptags ~/.vim/pack/vendor/start/nerdtree/doc" -c q
 
 mkdir -p ~/.vim/ftdetect
 mkdir -p ~/.vim/ftplugin
