@@ -67,6 +67,13 @@ sudo apt -y install \
 
 if ! which code >/dev/null 2>&1; then
 	sudo snap install --classic code
+
+	sudo snap install pied
+	systemctl --user enable --now speech-dispatcher.socket
+	systemctl --user restart speech-dispatcher
+	echo "!!!!!!!!!"
+	echo "IMPORTANT: run Pied, download a voice and disable 'narrate.filter-voices' in about:config of Firefox to enable high-quality text-to-speech."
+	echo "!!!!!!!!!"
 fi
 
 #
@@ -143,3 +150,4 @@ Section "Screen"
 EndSection
 EOF
 fi
+
