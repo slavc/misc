@@ -57,9 +57,12 @@ done
 
 cat > ~/.tmux.conf << EOF
 set -g mouse on
+set -g extended-keys on
+set -g extended-keys-format csi-u
 EOF
 
 cat > ~/.vimrc <<"EOF"
+set noswapfile
 filetype plugin on
 set bg=dark
 set hlsearch
@@ -89,12 +92,19 @@ nnoremap <C-l> <C-w>l
 
 " Jump directly to NERDTree from anywhere (opens it if closed)
 nnoremap <leader>n :NERDTreeFocus<CR>
+
+" Delete buffer without closing the window
+nnoremap <leader>bd :bp<bar>sp<bar>bn<bar>bd<CR>
 EOF
 
 if ! [ -d ~/.vim/pack/vendor/start/nerdtree ]; then
 	git clone https://github.com/preservim/nerdtree.git ~/.vim/pack/vendor/start/nerdtree
 	vim -u NONE -c "helptags ~/.vim/pack/vendor/start/nerdtree/doc" -c q
 fi
+
+git clone https://github.com/preservim/vim-indent-guides.git /tmp/vim-indent-guides
+cp -r /tmp/vim-indent-guides/{autoload,plugin,doc} ~/.vim/
+rm -rf /tmp/vim-indent-guides
 
 mkdir -p ~/.vim/ftdetect
 mkdir -p ~/.vim/ftplugin
@@ -146,7 +156,6 @@ sudo chown root:root /root/.vimrc
 terminus_font=$(fc-list | grep Terminus | cut -f 2 -d : | sed 's/^[ ]*//g;s/[ ]*$//g' | sed 's/[ ]/\\ /g')
 
 cat > ~/.gvimrc << EOF
-set ic
 set belloff=all
 set nowrap
 
@@ -159,6 +168,16 @@ set cursorline
 set colorcolumn=80
 highlight CursorLine guibg=grey10
 highlight ColorColumn guibg=grey10
+
+let g:indent_guides_auto_colors = 0
+autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=grey5 ctermbg=3
+autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=grey8 ctermbg=4
+
+let g:indent_guides_start_level=2
+let g:indent_guides_guide_size=1
+
+autocmd BufEnter * :IndentGuidesDisable
+autocmd BufEnter *.py :IndentGuidesEnable
 EOF
 
 git config --global user.email 'sviatoslav.chagaev@gmail.com'
