@@ -28,6 +28,7 @@
 : ${ASKI_TEMPERATURE:=0.2}
 : ${ASKI_LOG_DIR:=~/.cache/aski/log}
 : ${ASKI_CHAT_LOG:=~/.cache/aski/log/chat.log}
+: ${ASKI_ENABLE_TTS:=0}
 
 set -e # Terminate the script with error if any command fails.
 # set -vx # Uncomment to debug the script.
@@ -68,7 +69,8 @@ response=$(curl -s $ASKI_API_URL \
   -H "Content-Type: application/json" \
   -d "$request")
 
-answer=$(echo "$response" | jq -r '.choices[0].message.content' | sed 's/\\n/\n/g' | sed 's/\*\*\([/()-`:0-9A-Za-z ]*\)\*\*/\x1b[1m\1\x1b[0m/g') # sed1: turn '\n' into actual newlines; sed2: convert **...** into bold text
+answer_raw=$(echo "$response" | jq -r '.choices[0].message.content' | sed 's/\\n/\n/g') # sed1: turn '\n' into actual newlines; sed2: convert **...** into bold text
+answer_pretty=$(echo "$answer_raw" | sed 's/\*\*\([/()-`:0-9A-Za-z ]*\)\*\*/\x1b[1m\1\x1b[0m/g') # sed1: turn '\n' into actual newlines; sed2: convert **...** into bold text
 if [ $ASKI_SHOW_REASONING -ne 0 ]; then
 	reasoning=$(echo "$response" | jq -r '.choices[0].message.reasoning_content' | sed 's/\\n/\n/g')
 
@@ -83,9 +85,12 @@ if [ $ASKI_SHOW_REASONING -ne 0 ]; then
 		echo -e "\033[1mAnswer:\033[0m"
 	fi
 
-	tmp=$(printf "%s\n%s" "$reasoning" "$answer")
+	tmp=$(printf "%s\n%s" "$reasoning" "$answer_raw")
 	write_log "$tmp"
 else
-	write_log "$answer"
+	write_log "$answer_raw"
 fi
-echo "$answer"
+echo "$answer_pretty"
+if [ $ASKI_ENABLE_TTS -eq 1 ]; then
+	spd-say "$answer_raw"
+fi
